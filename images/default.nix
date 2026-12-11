@@ -34,6 +34,7 @@
         hercules-ci-agent = callPackage ./hercules-ci-agent { };
         hercules-ci-agent-standalone = callPackage ./hercules-ci-agent/standalone.nix { };
         knot = callPackage ./knot { };
+        mtgjson = callPackage ./mtgjson { };
         nixery = callPackage ./nixery { };
         pulumi-bun = callPackage ./pulumi { };
         wireguard-cni-tools = callPackage ./wireguard-cni-tools { };

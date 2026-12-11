@@ -28,10 +28,13 @@ push-uos-%:
 	nix run '$(UOS).$*.copyTo' -- \
 		"docker://$(REGISTRY)/$(shell nix eval --raw '$(UOS).$*.imageName'):$(shell nix eval --raw '$(UOS).$*.imageTag')"
 
-manifests: $(patsubst images/%/base.nix,manifest-%,$(wildcard images/*/base.nix))
+manifests: $(patsubst images/%/base.nix,manifest-%,$(wildcard images/*/base.nix)) mtgjson
 
 manifest-%:
 	./scripts/update-manifest.sh $*
+
+mtgjson:
+	./scripts/update-mtgjson.sh
 
 list:
 	@printf '%s\n' $(IMAGES)
@@ -48,4 +51,4 @@ check lint:
 format fmt:
 	nix fmt
 
-.PHONY: build manifests list meta update check lint format fmt
+.PHONY: build manifests mtgjson list meta update check lint format fmt

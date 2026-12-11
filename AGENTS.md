@@ -111,6 +111,11 @@ Reformatting them would make CI's drift check compare against prettier's output.
 Renovate bumps `version` in `base.nix` but cannot regenerate the pins, so `.github/workflows/update-manifests.yml` runs `make manifests` on `renovate/**` branches and pushes with a PAT (`GITHUB_TOKEN` pushes do not re-trigger workflows).
 CI's `manifests` job fails on drift.
 
+`images/mtgjson` pins downloads the same way.
+In `source.json`, `version` is what Renovate bumps and `pinned` is the version the hashes were taken from.
+The derivation refuses to evaluate while they differ, and `make mtgjson`, part of `make manifests`, closes the gap.
+It does nothing while they agree, so the drift check fetches from mtgjson.com only on a bump.
+
 ## Versioning
 
 The repository has one version, managed by release-please (`release-please-config.json`, `.release-please-manifest.json`, `version.txt`, `CHANGELOG.md`).
