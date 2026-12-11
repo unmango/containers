@@ -237,7 +237,7 @@ The tag is MTGJSON's version with `+` as `.`, since a tag cannot hold `+`.
 Both zips sit under `/mtgjson`, for a `COPY --from` in another build:
 
 ```dockerfile
-COPY --from=ghcr.io/unmango/mtgjson:5.2.2.20261211 /mtgjson/ /data/
+COPY --from=ghcr.io/unmango/mtgjson:5.3.0.20261211 /mtgjson/ /data/
 ```
 
 Renovate bumps `version` in `images/mtgjson/source.json`, and `make mtgjson`, which `make manifests` runs, hashes the build mtgjson.com serves then.
