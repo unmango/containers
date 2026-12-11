@@ -18,6 +18,7 @@ This repository is only for wrapping software someone else wrote.
 | `gitlab-operator-v2`  | [GitLab Operator][]                                                            |
 | `hercules-ci-agent`   | [Hercules CI agent][], also as a `-standalone` variant carrying a store        |
 | `knot`                | [Tangled][] knot 2, `knot-server` and `knot-migrate`                           |
+| `mtgjson`             | [MTGJSON][]'s `AllPrintings` and `AtomicCards` zips, as data only              |
 | `nixery`              | [Nixery][], with a Nix store of its own                                        |
 | `pulumi`              | [Pulumi][] CLI as a `-bun` variant, with the bun language host and `bun`       |
 | `wireguard-cni-tools` | `wireguard-tools`, `iproute2`, `netcat`, coreutils, `bash`                     |
@@ -229,6 +230,19 @@ Mount a named volume at `/nix` to keep those additions: Docker copies the image'
 A bind mount, or `volume-nocopy`, skips that seeding and masks the store instead.
 Nothing garbage-collects it either, because the agent registers no GC roots, so `nix` is on `PATH` for `nix store gc`.
 
+### `mtgjson`
+
+mtgjson.com serves only its latest build, so this image keeps each build it pins.
+The tag is MTGJSON's version with `+` as `.`, since a tag cannot hold `+`.
+Both zips sit under `/mtgjson`, for a `COPY --from` in another build:
+
+```dockerfile
+COPY --from=ghcr.io/unmango/mtgjson:5.2.2.20261211 /mtgjson/ /data/
+```
+
+Renovate bumps `version` in `images/mtgjson/source.json`, and `make mtgjson`, which `make manifests` runs, hashes the build mtgjson.com serves then.
+A build that has left mtgjson.com still builds from the Cachix cache, and fails to fetch once the cache drops it.
+
 ### `nixery`
 
 Upstream publishes no image, and the one its `default.nix` builds runs as root and appends to `/etc/passwd` at startup.
@@ -325,6 +339,7 @@ Never hand-edit `version.txt` or `CHANGELOG.md`.
 [CoreDNS]: https://coredns.io
 [GitLab Operator]: https://gitlab.com/gitlab-org/cloud-native/gitlab-operator
 [Hercules CI agent]: https://hercules-ci.com
+[MTGJSON]: https://mtgjson.com
 [Nixery]: https://nixery.dev
 [Pulumi]: https://www.pulumi.com
 [pko]: https://github.com/pulumi/pulumi-kubernetes-operator

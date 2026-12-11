@@ -5,5 +5,30 @@
     "github>UnstoppableMango/renovate-config:nix",
     "github>UnstoppableMango/renovate-config:release-please",
     "github>UnstoppableMango/renovate-config:nix-comments"
+  ],
+  "customDatasources": {
+    "mtgjson": {
+      "defaultRegistryUrlTemplate": "https://mtgjson.com/api/v5/Meta.json",
+      "transformTemplates": [
+        "{\"releases\": [{\"version\": $replace(data.version, \"+\", \".\")}]}"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^images/mtgjson/source\\.json$/"],
+      "matchStrings": ["\"version\": \"(?<currentValue>[^\"]+)\""],
+      "depNameTemplate": "mtgjson",
+      "datasourceTemplate": "custom.mtgjson",
+      "versioningTemplate": "loose"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "mtgjson.com keeps no older build to wait for",
+      "matchDatasources": ["custom.mtgjson"],
+      "minimumReleaseAge": null
+    }
   ]
 }
