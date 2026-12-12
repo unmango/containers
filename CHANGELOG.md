@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0](https://github.com/unmango/containers/compare/v0.4.0...v0.5.0) (2026-12-12)
+
+
+### Features
+
+* add mtgjson image ([#68](https://github.com/unmango/containers/issues/68)) ([1c64027](https://github.com/unmango/containers/commit/1c640273c91abf1d7c0d1817693830fa628b0f28))
+
+
+### Continuous Integration
+
+* join CI through flakeModules.ci ([#65](https://github.com/unmango/containers/issues/65)) ([20789ee](https://github.com/unmango/containers/commit/20789ee0fc247b7c0b43c982616d19ded7fe4b13))
+
 ## [0.4.0](https://github.com/unmango/containers/compare/v0.3.2...v0.4.0) (2026-11-02)
 
 
