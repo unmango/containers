@@ -43,6 +43,11 @@ let
           pkgsStatic.gnumake
           pkgsStatic.nix
           pkgsStatic.xz
+
+          # The rest of gettext is another 40MB of translation tools.
+          (runCommand "envsubst" { } ''
+            install -D ${pkgsStatic.gettext}/bin/envsubst $out/bin/envsubst
+          '')
         ];
       }
       ''
