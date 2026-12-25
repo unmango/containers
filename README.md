@@ -11,17 +11,17 @@ This repository is only for wrapping software someone else wrote.
 
 ## Images
 
-| Image                 | Wraps                                                                          |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `actions-runner`      | [`ghcr.io/actions/actions-runner`][runner], plus static `nix`, `make` and `xz` |
-| `coredns`             | [CoreDNS][]                                                                    |
-| `gitlab-operator-v2`  | [GitLab Operator][]                                                            |
-| `hercules-ci-agent`   | [Hercules CI agent][], also as a `-standalone` variant carrying a store        |
-| `knot`                | [Tangled][] knot 2, `knot-server` and `knot-migrate`                           |
-| `mtgjson`             | [MTGJSON][]'s `AllPrintings` and `AtomicCards` zips, as data only              |
-| `nixery`              | [Nixery][], with a Nix store of its own                                        |
-| `pulumi`              | [Pulumi][] CLI as a `-bun` variant, with the bun language host and `bun`       |
-| `wireguard-cni-tools` | `wireguard-tools`, `iproute2`, `netcat`, coreutils, `bash`                     |
+| Image                 | Wraps                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| `actions-runner`      | [`ghcr.io/actions/actions-runner`][runner], plus static `nix`, `make`, `xz` and `envsubst` |
+| `coredns`             | [CoreDNS][]                                                                                |
+| `gitlab-operator-v2`  | [GitLab Operator][]                                                                        |
+| `hercules-ci-agent`   | [Hercules CI agent][], also as a `-standalone` variant carrying a store                    |
+| `knot`                | [Tangled][] knot 2, `knot-server` and `knot-migrate`                                       |
+| `mtgjson`             | [MTGJSON][]'s `AllPrintings` and `AtomicCards` zips, as data only                          |
+| `nixery`              | [Nixery][], with a Nix store of its own                                                    |
+| `pulumi`              | [Pulumi][] CLI as a `-bun` variant, with the bun language host and `bun`                   |
+| `wireguard-cni-tools` | `wireguard-tools`, `iproute2`, `netcat`, coreutils, `bash`                                 |
 
 ## Usage
 
@@ -61,7 +61,7 @@ The `loose` versioning compares the release part numerically:
 
 ### `actions-runner`
 
-Adds `nix`, `make` and `xz` to the upstream runner image, so a workflow needs no `cachix/install-nix-action` step.
+Adds `nix`, `make`, `xz` and `envsubst` to the upstream runner image, so a workflow needs no `cachix/install-nix-action` step.
 
 Keeping the step is supported, and is the reason `PATH` carries `~/.nix-profile/bin`.
 `install-nix-action` finds nix already on `PATH`, prints `Aborting: Nix is already installed`, and exits reporting success, which skips the line where it would have added that directory itself.
