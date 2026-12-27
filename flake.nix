@@ -43,6 +43,14 @@
       flake = false;
     };
 
+    # Source of WatchParty, which publishes no image. Pinned to a commit here
+    # rather than in flake.lock alone, so lock file maintenance cannot move it:
+    # Renovate bumps the rev in a PR of its own (.github/renovate.json).
+    watchparty = {
+      url = "github:howardchung/watchparty/24f23f1a2b3a2fb60fd16e359339106c39c6ef9f";
+      flake = false;
+    };
+
     # Source of knot 2 (`knot-rs`), which is not in nixpkgs and has no release
     # tag of its own. Its nixpkgs is left unfollowed: the knot builds with the
     # fenix toolchain pinned against it.

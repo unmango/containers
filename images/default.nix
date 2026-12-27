@@ -14,7 +14,7 @@
         inherit (inputs'.nix2container.packages) nix2container skopeo-nix2container;
         inherit (inputs'.pkgs.packages) gitlab-operator-v2;
         inherit (inputs'.tangled.packages) knot-rs knot-migrate;
-        inherit (inputs) nixery tangled;
+        inherit (inputs) nixery tangled watchparty;
 
         mkImage = import ./lib/mk-image.nix {
           inherit (inputs'.nix2container.packages) nix2container;
@@ -37,6 +37,7 @@
         mtgjson = callPackage ./mtgjson { };
         nixery = callPackage ./nixery { };
         pulumi-bun = callPackage ./pulumi { };
+        watchparty = callPackage ./watchparty { };
         wireguard-cni-tools = callPackage ./wireguard-cni-tools { };
       };
 

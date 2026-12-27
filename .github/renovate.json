@@ -29,6 +29,14 @@
       "description": "mtgjson.com keeps no older build to wait for",
       "matchDatasources": ["custom.mtgjson"],
       "minimumReleaseAge": null
+    },
+    {
+      "description": "WatchParty tags no releases, so each upstream commit is an upgrade to review on its own",
+      "matchManagers": ["nix"],
+      "matchDepNames": ["watchparty"],
+      "groupName": "watchparty",
+      "automerge": false,
+      "semanticCommitType": "deps"
     }
   ]
 }

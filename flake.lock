@@ -626,7 +626,8 @@
         "pkgs": "pkgs",
         "systems": "systems",
         "tangled": "tangled",
-        "treefmt-nix": "treefmt-nix"
+        "treefmt-nix": "treefmt-nix",
+        "watchparty": "watchparty"
       }
     },
     "rust-analyzer-src": {
@@ -766,6 +767,23 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "watchparty": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797714449,
+        "narHash": "sha256-Kjora5seysfEL6rkHUmbR4rmFFAab4aAwVmdXC//OKY=",
+        "owner": "howardchung",
+        "repo": "watchparty",
+        "rev": "24f23f1a2b3a2fb60fd16e359339106c39c6ef9f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "howardchung",
+        "repo": "watchparty",
+        "rev": "24f23f1a2b3a2fb60fd16e359339106c39c6ef9f",
         "type": "github"
       }
     }
