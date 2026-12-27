@@ -35,6 +35,7 @@
       "matchManagers": ["nix"],
       "matchDepNames": ["watchparty"],
       "groupName": "watchparty",
+      "groupSlug": "watchparty",
       "automerge": false,
       "semanticCommitType": "deps"
     }

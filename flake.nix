@@ -43,9 +43,8 @@
       flake = false;
     };
 
-    # Source of WatchParty, which publishes no image. Pinned to a commit here
-    # rather than in flake.lock alone, so lock file maintenance cannot move it:
-    # Renovate bumps the rev in a PR of its own (.github/renovate.json).
+    # Source of WatchParty, which publishes no image. The rev is pinned here so
+    # lock file maintenance cannot move it; Renovate bumps it on its own.
     watchparty = {
       url = "github:howardchung/watchparty/24f23f1a2b3a2fb60fd16e359339106c39c6ef9f";
       flake = false;

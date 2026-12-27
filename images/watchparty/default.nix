@@ -7,21 +7,22 @@
   watchparty,
 }:
 let
+  nodejs = nodejs_24;
+
   # Every package comes from its own package-lock.json entry, so a Renovate
   # bump of the input needs no npmDepsHash refreshed alongside it.
   app = buildNpmPackage {
     pname = "watchparty";
     version = "0-unstable-${lib.substring 0 8 watchparty.lastModifiedDate}";
     src = watchparty;
-    nodejs = nodejs_24;
+    inherit nodejs;
 
     npmDeps = importNpmLock { npmRoot = watchparty; };
     inherit (importNpmLock) npmConfigHook;
 
     # No install script is needed at run time, and two of them fetch from the
-    # network: ip-set's `npx only-allow pnpm`, and node-datachannel's prebuilt
-    # binary, a dependency of the webtorrent client that is bundled for the
-    # browser. ssh2 falls back to JavaScript without cpu-features.
+    # network: ip-set's `npx only-allow pnpm` and node-datachannel's prebuilt
+    # binary. ssh2 falls back to JavaScript without cpu-features.
     npmRebuildFlags = [ "--ignore-scripts" ];
 
     # Upstream's Dockerfile runs `npm ci` then `npm run build`, and starts the
@@ -52,7 +53,7 @@ mkImage {
     ];
     # Upstream's `npm start`, without npm.
     Entrypoint = [
-      "${nodejs_24}/bin/node"
+      "${nodejs}/bin/node"
       "server/server.ts"
     ];
     ExposedPorts."8080/tcp" = { };

@@ -356,7 +356,7 @@ Never hand-edit `version.txt` or `CHANGELOG.md`.
 [Hercules CI agent]: https://hercules-ci.com
 [MTGJSON]: https://mtgjson.com
 [Nixery]: https://nixery.dev
-[WatchParty]: https://github.com/howardchung/watchparty
 [Pulumi]: https://www.pulumi.com
 [pko]: https://github.com/pulumi/pulumi-kubernetes-operator
 [Tangled]: https://tangled.org/tangled.org/core
+[WatchParty]: https://github.com/howardchung/watchparty
