@@ -280,13 +280,13 @@ workspaceTemplate:
 Upstream tags no releases and publishes no image, so this one builds the commit `flake.nix` pins, the way upstream's Dockerfile does, and tags it `0-unstable-<commit date>-<short rev>`.
 Renovate moves the pin in a PR of its own that does not automerge.
 
-It runs as `nobody` on port 8080 and needs no `.env`: with nothing set, every feature is open and no login is asked for.
+It runs as `nobody` on port 8080 and needs no `.env`: with nothing set, no login is asked for, and video search stays off until `YOUTUBE_API_KEY` is set.
 Set upstream's variables with `-e`; its `server/config.ts` lists them.
 `CUSTOM_TURN_URL` defaults to upstream's own TURN server, so set it, or the TURN credentials, for a deployment of your own.
 
 ```sh
-docker run -p 8080:8080 ghcr.io/unmango/watchparty:latest
-curl localhost:8080/ping
+docker run -d -p 8080:8080 ghcr.io/unmango/watchparty:latest
+curl --retry 10 --retry-connrefused localhost:8080/ping
 ```
 
 ## Development
