@@ -112,7 +112,11 @@
               deadnix.enable = true;
               nixfmt.enable = true;
               prettier.enable = true;
-              shfmt.enable = true;
+              # Without `-i`, shfmt indents with tabs; the scripts use two spaces.
+              shfmt = {
+                enable = true;
+                indent_size = 2;
+              };
               statix.enable = true;
             };
 
