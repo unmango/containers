@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1](https://github.com/unmango/containers/compare/v0.5.0...v0.5.1) (2026-12-29)
+
+
+### Dependencies
+
+* re-pin mtgjson to 5.3.0.20261228 ([#78](https://github.com/unmango/containers/issues/78)) ([9896094](https://github.com/unmango/containers/commit/98960948b421fa75d0dcf57fcdb8fb673be6d3f1))
+* update dependency mtgjson to v5.3.0.20261227 ([#77](https://github.com/unmango/containers/issues/77)) ([4e4e1c2](https://github.com/unmango/containers/commit/4e4e1c24e05306095ddf297f99e3828ca2351eef))
+
 ## [0.5.0](https://github.com/unmango/containers/compare/v0.4.0...v0.5.0) (2026-12-25)
 
 
