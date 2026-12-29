@@ -43,6 +43,13 @@
       flake = false;
     };
 
+    # Source of WatchParty, which publishes no image. The rev is pinned here so
+    # lock file maintenance cannot move it; Renovate bumps it on its own.
+    watchparty = {
+      url = "github:howardchung/watchparty/24f23f1a2b3a2fb60fd16e359339106c39c6ef9f";
+      flake = false;
+    };
+
     # Source of knot 2 (`knot-rs`), which is not in nixpkgs and has no release
     # tag of its own. Its nixpkgs is left unfollowed: the knot builds with the
     # fenix toolchain pinned against it.
@@ -105,7 +112,11 @@
               deadnix.enable = true;
               nixfmt.enable = true;
               prettier.enable = true;
-              shfmt.enable = true;
+              # Without `-i`, shfmt indents with tabs; the scripts use two spaces.
+              shfmt = {
+                enable = true;
+                indent_size = 2;
+              };
               statix.enable = true;
             };
 

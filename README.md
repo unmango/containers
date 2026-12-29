@@ -21,6 +21,7 @@ This repository is only for wrapping software someone else wrote.
 | `mtgjson`             | [MTGJSON][]'s `AllPrintings` and `AtomicCards` zips, as data only                          |
 | `nixery`              | [Nixery][], with a Nix store of its own                                                    |
 | `pulumi`              | [Pulumi][] CLI as a `-bun` variant, with the bun language host and `bun`                   |
+| `watchparty`          | [WatchParty][], at a pinned upstream commit                                                |
 | `wireguard-cni-tools` | `wireguard-tools`, `iproute2`, `netcat`, coreutils, `bash`                                 |
 
 ## Usage
@@ -274,6 +275,20 @@ workspaceTemplate:
     image: ghcr.io/unmango/pulumi:3.255.0-bun
 ```
 
+### `watchparty`
+
+Upstream tags no releases and publishes no image, so this one builds the commit `flake.nix` pins, the way upstream's Dockerfile does, and tags it `0-unstable-<commit date>-<short rev>`.
+Renovate moves the pin in a PR of its own that does not automerge.
+
+It runs as `nobody` on port 8080 and needs no `.env`: with nothing set, no login is asked for, and video search stays off until `YOUTUBE_API_KEY` is set.
+Set upstream's variables with `-e`; its `server/config.ts` lists them.
+`CUSTOM_TURN_URL` defaults to upstream's own TURN server, so set it, or the TURN credentials, for a deployment of your own.
+
+```sh
+docker run -d -p 8080:8080 ghcr.io/unmango/watchparty:latest
+curl --retry 10 --retry-connrefused localhost:8080/ping
+```
+
 ## Development
 
 ```sh
@@ -344,3 +359,4 @@ Never hand-edit `version.txt` or `CHANGELOG.md`.
 [Pulumi]: https://www.pulumi.com
 [pko]: https://github.com/pulumi/pulumi-kubernetes-operator
 [Tangled]: https://tangled.org/tangled.org/core
+[WatchParty]: https://github.com/howardchung/watchparty
