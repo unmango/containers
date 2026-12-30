@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/unmango/containers/compare/v0.5.1...v0.5.2) (2026-12-30)
+
+
+### Dependencies
+
+* update dependency mtgjson to v5.3.0.20261229 ([#80](https://github.com/unmango/containers/issues/80)) ([e981e02](https://github.com/unmango/containers/commit/e981e02f51b3fbc8d7766f134422930fd1d71808))
+
 ## [0.5.1](https://github.com/unmango/containers/compare/v0.5.0...v0.5.1) (2026-12-29)
 
 
